@@ -22,6 +22,23 @@ home = BeautifulSoup(response.text, "html.parser")
 # Find the latest dated Oddanchatram price article.
 article_link = None
 
+# Find the latest dated Oddanchatram price article.
+article_link = None
+
+for link in home.find_all("a", href=True):
+    href = link["href"]
+
+    if "oddanchatram-vegetable-market-price-rate" in href:
+        article_link = urljoin(BASE_URL, href)
+        break
+
+if not article_link:
+    raise RuntimeError(
+        "No dated Oddanchatram price article link found on homepage."
+    )
+
+print("Found latest price article:", article_link)
+
 for heading in home.find_all(["h1", "h2", "h3"]):
     link = heading.find("a", href=True)
     if link and "oddanchatram-vegetable-market-price-rate" in link["href"]:
