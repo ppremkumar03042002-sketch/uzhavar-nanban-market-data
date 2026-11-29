@@ -1,0 +1,22 @@
+{
+  "last_updated": "2026-11-30",
+  "currency": "INR",
+  "markets": [
+    {
+      "market": "Oddanchatram",
+      "district": "Dindigul",
+      "prices": [
+        {
+          "commodity": "Tomato",
+          "unit": "kg",
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "wholesale_modal": null,
+          "retail_min": null,
+          "retail_max": null,
+          "retail_modal": null
+        }
+      ]
+    }
+  ]
+}
