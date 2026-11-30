@@ -7,108 +7,207 @@ from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
-BASE_URL = "https://oddanchatram.in/"
 OUTPUT_FILE = "market-prices.json"
 
-headers = {
-    "User-Agent": "UzhavarNanbanMarketUpdater/1.0"
+ODC_HOME = "https://oddanchatram.in/"
+TRICHY_URL = "https://vegetablemarketprice.com/market/tiruchirappalli/today"
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; UzhavarNanbanMarketUpdater/1.0)"
 }
 
-response = requests.get(BASE_URL, headers=headers, timeout=30)
-response.raise_for_status()
+session = requests.Session()
+session.headers.update(HEADERS)
 
-home = BeautifulSoup(response.text, "html.parser")
 
-# Find the latest dated Oddanchatram price article.
-article_link = None
+def get_soup(url):
+    response = session.get(url, timeout=40)
+    response.raise_for_status()
+    return BeautifulSoup(response.text, "html.parser")
 
-# Find the latest dated Oddanchatram price article.
-article_link = None
 
-for link in home.find_all("a", href=True):
-    href = link["href"]
+def numbers(text):
+    return [
+        float(value)
+        for value in re.findall(r"\d+(?:\.\d+)?", text.replace(",", ""))
+    ]
 
-    if "oddanchatram-vegetable-market-price-rate" in href:
-        article_link = urljoin(BASE_URL, href)
-        break
 
-if not article_link:
-    raise RuntimeError(
-        "No dated Oddanchatram price article link found on homepage."
+def fetch_oddanchatram():
+    home = get_soup(ODC_HOME)
+    articles = []
+
+    for link in home.find_all("a", href=True):
+        href = link["href"]
+
+        if "oddanchatram-vegetable-market-price-rate" not in href:
+            continue
+
+        url = urljoin(ODC_HOME, href)
+
+        match = re.search(
+            r"([A-Za-z]+-\d{1,2}-\d{4})",
+            url
+        )
+
+        if match:
+            try:
+                date = datetime.strptime(
+                    match.group(1), "%B-%d-%Y"
+                ).date()
+                articles.append((date, url))
+            except ValueError:
+                pass
+
+    if not articles:
+        raise RuntimeError("Oddanchatram article not found.")
+
+    market_date, article_url = max(articles, key=lambda item: item[0])
+
+    soup = get_soup(article_url)
+    prices = []
+
+    for table in soup.find_all("table"):
+        for row in table.find_all("tr"):
+            cells = row.find_all(["td", "th"])
+
+            if len(cells) < 3:
+                continue
+
+            name = cells[0].get_text(" ", strip=True)
+            unit = cells[1].get_text(" ", strip=True)
+            rate = cells[2].get_text(" ", strip=True)
+            values = numbers(rate)
+
+            if not name or not values:
+                continue
+
+            low = values[0]
+            high = values[1] if len(values) > 1 else low
+
+            prices.append({
+                "commodity": name,
+                "unit": unit,
+                "market_price_min": low,
+                "market_price_max": high,
+                "wholesale_min": None,
+                "wholesale_max": None,
+                "retail_min": None,
+                "retail_max": None
+            })
+
+    if not prices:
+        raise RuntimeError("No Oddanchatram prices found.")
+
+    return {
+        "market": "Oddanchatram",
+        "district": "Dindigul",
+        "market_date": market_date.isoformat(),
+        "source": article_url,
+        "price_type": "Published market rate; wholesale/retail classification not confirmed",
+        "prices": prices
+    }
+
+
+def fetch_trichy():
+    soup = get_soup(TRICHY_URL)
+
+    page_text = soup.get_text(" ", strip=True)
+
+    date_match = re.search(
+        r"(\d{1,2})/([A-Za-z]{3})/(\d{4})",
+        page_text
     )
 
-print("Found latest price article:", article_link)
+    if not date_match:
+        raise RuntimeError("Could not identify Trichy market date.")
 
-for heading in home.find_all(["h1", "h2", "h3"]):
-    link = heading.find("a", href=True)
-    if link and "oddanchatram-vegetable-market-price-rate" in link["href"]:
-        article_link = urljoin(BASE_URL, link["href"])
-        break
+    market_date = datetime.strptime(
+        date_match.group(0), "%d/%b/%Y"
+    ).date()
 
-if not article_link:
-    raise RuntimeError("Latest Oddanchatram price article was not found.")
+    prices = []
 
-article_response = requests.get(
-    article_link, headers=headers, timeout=30
-)
-article_response.raise_for_status()
+    for table in soup.find_all("table"):
+        rows = table.find_all("tr")
 
-soup = BeautifulSoup(article_response.text, "html.parser")
+        for row in rows:
+            cells = row.find_all(["td", "th"])
 
-title = soup.find(["h1", "h2"])
-title_text = title.get_text(" ", strip=True) if title else ""
+            if len(cells) < 4:
+                continue
 
-date_match = re.search(
-    r"([A-Za-z]+ \d{1,2}, \d{4})", title_text
-)
+            name = cells[0].get_text(" ", strip=True)
+            main_price_text = cells[1].get_text(" ", strip=True)
+            retail_text = cells[2].get_text(" ", strip=True)
+            unit = cells[3].get_text(" ", strip=True)
 
-if not date_match:
-    raise RuntimeError("Could not identify the market price date.")
+            main_values = numbers(main_price_text)
+            retail_values = numbers(retail_text)
 
-market_date = datetime.strptime(
-    date_match.group(1), "%B %d, %Y"
-).date().isoformat()
+            if not name or not main_values:
+                continue
 
-prices = []
+            main_price = main_values[0]
 
-for table in soup.find_all("table"):
-    for row in table.find_all("tr"):
-        cells = row.find_all(["td", "th"])
+            retail_min = (
+                retail_values[0] if retail_values else None
+            )
+            retail_max = (
+                retail_values[1]
+                if len(retail_values) > 1
+                else retail_min
+            )
 
-        if len(cells) < 3:
-            continue
+            prices.append({
+                "commodity": name,
+                "unit": unit,
+                "market_price_min": main_price,
+                "market_price_max": main_price,
+                "wholesale_min": None,
+                "wholesale_max": None,
+                "retail_min": retail_min,
+                "retail_max": retail_max
+            })
 
-        name = cells[0].get_text(" ", strip=True)
-        unit = cells[1].get_text(" ", strip=True)
-        rate = cells[2].get_text(" ", strip=True)
+    if not prices:
+        raise RuntimeError(
+            "No Trichy prices found. The source page format may have changed."
+        )
 
-        numbers = re.findall(r"\d+(?:\.\d+)?", rate)
+    return {
+        "market": "Tiruchirappalli",
+        "district": "Tiruchirappalli",
+        "market_date": market_date.isoformat(),
+        "source": TRICHY_URL,
+        "price_type": "Published Price and Retail Price",
+        "prices": prices
+    }
 
-        if len(numbers) < 2:
-            continue
 
-        prices.append({
-            "vegetable": name,
-            "unit": unit,
-            "market_price_min": float(numbers[0]),
-            "market_price_max": float(numbers[1]),
-            "wholesale_price": None,
-            "retail_price": None
-        })
+def main():
+    print("Fetching Oddanchatram prices...")
+    oddanchatram = fetch_oddanchatram()
+    print("Oddanchatram:", len(oddanchatram["prices"]), "items")
 
-if not prices:
-    raise RuntimeError("No vegetable prices found. Check the source page format.")
+    print("Fetching Trichy prices...")
+    trichy = fetch_trichy()
+    print("Trichy:", len(trichy["prices"]), "items")
 
-data = {
-    "market": "Oddanchatram",
-    "market_date": market_date,
-    "last_fetched_utc": datetime.now(timezone.utc).isoformat(),
-    "source": article_link,
-    "price_type": "Published market rate; wholesale/retail classification not confirmed",
-    "prices": prices
-}
+    data = {
+        "last_updated": datetime.now(timezone.utc).isoformat(),
+        "currency": "INR",
+        "markets": [
+            oddanchatram,
+            trichy
+        ]
+    }
 
-with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
-    json.dump(data, file, ensure_ascii=False, indent=2)
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=False, indent=2)
 
-print(f"Saved {len(prices)} prices for {market_date}")
+    print("Successfully saved both market price lists.")
+
+
+if __name__ == "__main__":
+    main()
