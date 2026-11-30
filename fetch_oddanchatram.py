@@ -13,7 +13,7 @@ ODC_HOME = "https://oddanchatram.in/"
 TRICHY_URL = "https://vegetablemarketprice.com/market/tiruchirappalli/today"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; UzhavarNanbanMarketUpdater/1.0)"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
 }
 
 session = requests.Session()
@@ -26,29 +26,25 @@ def get_soup(url):
     return BeautifulSoup(response.text, "html.parser")
 
 
-def numbers(text):
+def numbers(value):
+    value = value.replace(",", "")
     return [
-        float(value)
-        for value in re.findall(
-            r"\d+(?:\.\d+)?",
-            text.replace(",", "")
-        )
+        float(x)
+        for x in re.findall(r"\d+(?:\.\d+)?", value)
     ]
 
 
 def fetch_oddanchatram():
-    print("Opening Oddanchatram website...")
+    print("Fetching Oddanchatram...")
 
     home = get_soup(ODC_HOME)
     articles = []
 
     for link in home.find_all("a", href=True):
-        href = link["href"]
+        url = urljoin(ODC_HOME, link["href"])
 
-        if "oddanchatram-vegetable-market-price-rate" not in href:
+        if "oddanchatram-vegetable-market-price-rate" not in url:
             continue
-
-        url = urljoin(ODC_HOME, href)
 
         match = re.search(
             r"([A-Za-z]+-\d{1,2}-\d{4})",
@@ -64,19 +60,14 @@ def fetch_oddanchatram():
                 articles.append((date, url))
 
             except ValueError:
-                continue
+                pass
 
     if not articles:
-        raise RuntimeError(
-            "Oddanchatram article not found."
-        )
+        raise RuntimeError("Oddanchatram article not found.")
 
     market_date, article_url = max(
-        articles,
-        key=lambda item: item[0]
+        articles, key=lambda item: item[0]
     )
-
-    print("Reading:", article_url)
 
     soup = get_soup(article_url)
     prices = []
@@ -97,14 +88,16 @@ def fetch_oddanchatram():
             if not name or not values:
                 continue
 
-            low = values[0]
-            high = values[1] if len(values) > 1 else low
+            if name.lower() in ["product", "vegetable"]:
+                continue
 
             prices.append({
                 "commodity": name,
                 "unit": unit,
-                "market_price_min": low,
-                "market_price_max": high,
+                "market_price_min": values[0],
+                "market_price_max": (
+                    values[1] if len(values) > 1 else values[0]
+                ),
                 "wholesale_min": None,
                 "wholesale_max": None,
                 "retail_min": None,
@@ -112,22 +105,22 @@ def fetch_oddanchatram():
             })
 
     if not prices:
-        raise RuntimeError(
-            "No Oddanchatram prices found."
-        )
+        raise RuntimeError("No Oddanchatram prices found.")
+
+    print("Oddanchatram items:", len(prices))
 
     return {
         "market": "Oddanchatram",
         "district": "Dindigul",
         "market_date": market_date.isoformat(),
         "source": article_url,
-        "price_type": "Published market rate; wholesale/retail classification not confirmed",
+        "price_type": "Published market rate",
         "prices": prices
     }
 
 
 def fetch_trichy():
-    print("Opening Trichy market website...")
+    print("Fetching Trichy...")
 
     soup = get_soup(TRICHY_URL)
 
@@ -139,9 +132,7 @@ def fetch_trichy():
     )
 
     if not date_match:
-        raise RuntimeError(
-            "Could not identify Trichy market date."
-        )
+        raise RuntimeError("Trichy market date not found.")
 
     market_date = datetime.strptime(
         date_match.group(0), "%d/%b/%Y"
@@ -153,32 +144,32 @@ def fetch_trichy():
         for row in table.find_all("tr"):
             cells = row.find_all(["td", "th"])
 
-            if len(cells) < 4:
+            # Trichy page has an image column before vegetable name.
+            if len(cells) >= 5:
+                name = cells[1].get_text(" ", strip=True)
+                main_text = cells[2].get_text(" ", strip=True)
+                retail_text = cells[3].get_text(" ", strip=True)
+                unit = cells[4].get_text(" ", strip=True)
+
+            elif len(cells) == 4:
+                name = cells[0].get_text(" ", strip=True)
+                main_text = cells[1].get_text(" ", strip=True)
+                retail_text = cells[2].get_text(" ", strip=True)
+                unit = cells[3].get_text(" ", strip=True)
+
+            else:
                 continue
 
-            name = cells[0].get_text(" ", strip=True)
-            main_price_text = cells[1].get_text(" ", strip=True)
-            retail_text = cells[2].get_text(" ", strip=True)
-            unit = cells[3].get_text(" ", strip=True)
-
-            main_values = numbers(main_price_text)
+            main_values = numbers(main_text)
             retail_values = numbers(retail_text)
 
             if not name or not main_values:
                 continue
 
+            if name.lower() in ["vegetable", "product"]:
+                continue
+
             main_price = main_values[0]
-
-            retail_min = (
-                retail_values[0]
-                if retail_values else None
-            )
-
-            retail_max = (
-                retail_values[1]
-                if len(retail_values) > 1
-                else retail_min
-            )
 
             prices.append({
                 "commodity": name,
@@ -187,14 +178,24 @@ def fetch_trichy():
                 "market_price_max": main_price,
                 "wholesale_min": None,
                 "wholesale_max": None,
-                "retail_min": retail_min,
-                "retail_max": retail_max
+                "retail_min": (
+                    retail_values[0] if retail_values else None
+                ),
+                "retail_max": (
+                    retail_values[1]
+                    if len(retail_values) > 1
+                    else (
+                        retail_values[0] if retail_values else None
+                    )
+                )
             })
 
     if not prices:
         raise RuntimeError(
-            "No Trichy prices found. Source format may have changed."
+            "No Trichy prices found. Check the source page format."
         )
+
+    print("Trichy items:", len(prices))
 
     return {
         "market": "Tiruchirappalli",
@@ -207,25 +208,8 @@ def fetch_trichy():
 
 
 def main():
-    print("Fetching Oddanchatram prices...")
-
     oddanchatram = fetch_oddanchatram()
-
-    print(
-        "Oddanchatram:",
-        len(oddanchatram["prices"]),
-        "items"
-    )
-
-    print("Fetching Trichy prices...")
-
     trichy = fetch_trichy()
-
-    print(
-        "Trichy:",
-        len(trichy["prices"]),
-        "items"
-    )
 
     data = {
         "last_updated": datetime.now(
@@ -239,9 +223,7 @@ def main():
     }
 
     with open(
-        OUTPUT_FILE,
-        "w",
-        encoding="utf-8"
+        OUTPUT_FILE, "w", encoding="utf-8"
     ) as file:
         json.dump(
             data,
@@ -250,7 +232,14 @@ def main():
             indent=2
         )
 
-    print("Successfully saved both market price lists.")
+    print("Both markets saved successfully.")
+
+    for market in data["markets"]:
+        print(
+            market["market"],
+            "date:", market["market_date"],
+            "items:", len(market["prices"])
+        )
 
 
 if __name__ == "__main__":
