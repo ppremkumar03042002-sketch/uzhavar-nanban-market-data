@@ -61,16 +61,12 @@ def fetch_oddanchatram():
                 match.group(1).title(),
                 "%B-%d-%Y"
             ).date()
-
             articles.append((date, url))
-
         except ValueError:
             continue
 
     if not articles:
-        raise RuntimeError(
-            "No dated Oddanchatram article found."
-        )
+        raise RuntimeError("No dated Oddanchatram article found.")
 
     market_date, article_url = max(
         articles,
@@ -135,7 +131,6 @@ def fetch_trichy():
     print("Fetching Trichy prices...")
 
     soup = get_soup(TRICHY_URL)
-
     page_text = soup.get_text(" ", strip=True)
 
     date_match = re.search(
@@ -144,9 +139,7 @@ def fetch_trichy():
     )
 
     if not date_match:
-        raise RuntimeError(
-            "Could not find the Trichy market date."
-        )
+        raise RuntimeError("Could not find the Trichy market date.")
 
     market_date = datetime.strptime(
         date_match.group(1),
@@ -242,7 +235,6 @@ def main():
         ]
     }
 
-    # Check both markets before replacing the existing JSON.
     for market in data["markets"]:
         if not market["prices"]:
             raise RuntimeError(
