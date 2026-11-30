@@ -15,7 +15,8 @@ TRICHY_URL = "https://vegetablemarketprice.com/market/tiruchirappalli/today"
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 Chrome/120 Safari/537.36"
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0.0.0 Safari/537.36"
     )
 }
 
@@ -41,7 +42,7 @@ def fetch_oddanchatram():
     print("Fetching Oddanchatram prices...")
 
     home = get_soup(ODC_HOME)
-    articles = []
+    articles = {}
 
     for link in home.find_all("a", href=True):
         url = urljoin(ODC_HOME, link["href"])
@@ -57,23 +58,29 @@ def fetch_oddanchatram():
             continue
 
         try:
-            date = datetime.strptime(
+            article_date = datetime.strptime(
                 match.group(1).title(),
                 "%B-%d-%Y"
             ).date()
-            articles.append((date, url))
+
+            articles[url] = article_date
+
         except ValueError:
             continue
 
     if not articles:
-        raise RuntimeError("No dated Oddanchatram article found.")
+        raise RuntimeError(
+            "No dated Oddanchatram article link found on homepage."
+        )
 
-    market_date, article_url = max(
+    article_url = max(
         articles,
-        key=lambda item: item[0]
+        key=lambda url: articles[url]
     )
+    market_date = articles[article_url]
 
     print("Oddanchatram article:", article_url)
+    print("Oddanchatram date:", market_date)
 
     soup = get_soup(article_url)
     prices = []
@@ -112,7 +119,7 @@ def fetch_oddanchatram():
 
     if not prices:
         raise RuntimeError(
-            "Oddanchatram page loaded, but no prices were extracted."
+            "Oddanchatram page loaded, but no table prices were extracted."
         )
 
     print("Oddanchatram items:", len(prices))
@@ -139,7 +146,9 @@ def fetch_trichy():
     )
 
     if not date_match:
-        raise RuntimeError("Could not find the Trichy market date.")
+        raise RuntimeError(
+            "Could not find Trichy date in page text."
+        )
 
     market_date = datetime.strptime(
         date_match.group(1),
@@ -178,12 +187,9 @@ def fetch_trichy():
             if name.lower() in ("vegetable", "product"):
                 continue
 
-            main_price = main_values[0]
-
             retail_min = (
                 retail_values[0] if retail_values else None
             )
-
             retail_max = (
                 retail_values[1]
                 if len(retail_values) > 1
@@ -193,8 +199,8 @@ def fetch_trichy():
             prices.append({
                 "commodity": name,
                 "unit": unit,
-                "market_price_min": main_price,
-                "market_price_max": main_price,
+                "market_price_min": main_values[0],
+                "market_price_max": main_values[0],
                 "wholesale_min": None,
                 "wholesale_max": None,
                 "retail_min": retail_min,
@@ -203,7 +209,7 @@ def fetch_trichy():
 
     if not prices:
         raise RuntimeError(
-            "Trichy page loaded, but no prices were extracted."
+            "Trichy page loaded, but no table prices were extracted."
         )
 
     print("Trichy items:", len(prices))
@@ -221,6 +227,7 @@ def fetch_trichy():
 def main():
     print("Starting Uzhavar Nanban market update...")
 
+    # Both sources must work before the JSON file is replaced.
     oddanchatram = fetch_oddanchatram()
     trichy = fetch_trichy()
 
