@@ -13,7 +13,10 @@ ODC_HOME = "https://oddanchatram.in/"
 TRICHY_URL = "https://vegetablemarketprice.com/market/tiruchirappalli/today"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 Chrome/120 Safari/537.36"
+    )
 }
 
 session = requests.Session()
@@ -29,7 +32,8 @@ def get_soup(url):
 def get_numbers(value):
     value = value.replace(",", "")
     return [
-        float(x) for x in re.findall(r"\d+(?:\.\d+)?", value)
+        float(number)
+        for number in re.findall(r"\d+(?:\.\d+)?", value)
     ]
 
 
@@ -57,7 +61,7 @@ def fetch_oddanchatram():
                 ).date()
                 articles[url] = date
             except ValueError:
-                pass
+                continue
 
     if not articles:
         raise RuntimeError("No dated Oddanchatram article found.")
@@ -197,6 +201,7 @@ def fetch_trichy():
 def main():
     print("Starting Uzhavar Nanban market update...")
 
+    # Both markets must succeed before JSON is updated.
     oddanchatram = fetch_oddanchatram()
     trichy = fetch_trichy()
 
@@ -209,7 +214,7 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
         json.dump(data, file, ensure_ascii=False, indent=2)
 
-    print("\nSUCCESS: Both markets saved.")
+    print("\nSUCCESS: Both market lists saved.")
 
     for market in data["markets"]:
         print(
