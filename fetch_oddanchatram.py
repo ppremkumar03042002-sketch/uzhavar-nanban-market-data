@@ -29,11 +29,16 @@ def get_soup(url):
 def numbers(text):
     return [
         float(value)
-        for value in re.findall(r"\d+(?:\.\d+)?", text.replace(",", ""))
+        for value in re.findall(
+            r"\d+(?:\.\d+)?",
+            text.replace(",", "")
+        )
     ]
 
 
 def fetch_oddanchatram():
+    print("Opening Oddanchatram website...")
+
     home = get_soup(ODC_HOME)
     articles = []
 
@@ -55,14 +60,23 @@ def fetch_oddanchatram():
                 date = datetime.strptime(
                     match.group(1), "%B-%d-%Y"
                 ).date()
+
                 articles.append((date, url))
+
             except ValueError:
-                pass
+                continue
 
     if not articles:
-        raise RuntimeError("Oddanchatram article not found.")
+        raise RuntimeError(
+            "Oddanchatram article not found."
+        )
 
-    market_date, article_url = max(articles, key=lambda item: item[0])
+    market_date, article_url = max(
+        articles,
+        key=lambda item: item[0]
+    )
+
+    print("Reading:", article_url)
 
     soup = get_soup(article_url)
     prices = []
@@ -77,6 +91,7 @@ def fetch_oddanchatram():
             name = cells[0].get_text(" ", strip=True)
             unit = cells[1].get_text(" ", strip=True)
             rate = cells[2].get_text(" ", strip=True)
+
             values = numbers(rate)
 
             if not name or not values:
@@ -97,7 +112,9 @@ def fetch_oddanchatram():
             })
 
     if not prices:
-        raise RuntimeError("No Oddanchatram prices found.")
+        raise RuntimeError(
+            "No Oddanchatram prices found."
+        )
 
     return {
         "market": "Oddanchatram",
@@ -110,6 +127,8 @@ def fetch_oddanchatram():
 
 
 def fetch_trichy():
+    print("Opening Trichy market website...")
+
     soup = get_soup(TRICHY_URL)
 
     page_text = soup.get_text(" ", strip=True)
@@ -120,7 +139,9 @@ def fetch_trichy():
     )
 
     if not date_match:
-        raise RuntimeError("Could not identify Trichy market date.")
+        raise RuntimeError(
+            "Could not identify Trichy market date."
+        )
 
     market_date = datetime.strptime(
         date_match.group(0), "%d/%b/%Y"
@@ -129,9 +150,7 @@ def fetch_trichy():
     prices = []
 
     for table in soup.find_all("table"):
-        rows = table.find_all("tr")
-
-        for row in rows:
+        for row in table.find_all("tr"):
             cells = row.find_all(["td", "th"])
 
             if len(cells) < 4:
@@ -151,8 +170,10 @@ def fetch_trichy():
             main_price = main_values[0]
 
             retail_min = (
-                retail_values[0] if retail_values else None
+                retail_values[0]
+                if retail_values else None
             )
+
             retail_max = (
                 retail_values[1]
                 if len(retail_values) > 1
@@ -172,7 +193,7 @@ def fetch_trichy():
 
     if not prices:
         raise RuntimeError(
-            "No Trichy prices found. The source page format may have changed."
+            "No Trichy prices found. Source format may have changed."
         )
 
     return {
@@ -187,15 +208,29 @@ def fetch_trichy():
 
 def main():
     print("Fetching Oddanchatram prices...")
+
     oddanchatram = fetch_oddanchatram()
-    print("Oddanchatram:", len(oddanchatram["prices"]), "items")
+
+    print(
+        "Oddanchatram:",
+        len(oddanchatram["prices"]),
+        "items"
+    )
 
     print("Fetching Trichy prices...")
+
     trichy = fetch_trichy()
-    print("Trichy:", len(trichy["prices"]), "items")
+
+    print(
+        "Trichy:",
+        len(trichy["prices"]),
+        "items"
+    )
 
     data = {
-        "last_updated": datetime.now(timezone.utc).isoformat(),
+        "last_updated": datetime.now(
+            timezone.utc
+        ).isoformat(),
         "currency": "INR",
         "markets": [
             oddanchatram,
@@ -203,8 +238,17 @@ def main():
         ]
     }
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
-        json.dump(data, file, ensure_ascii=False, indent=2)
+    with open(
+        OUTPUT_FILE,
+        "w",
+        encoding="utf-8"
+    ) as file:
+        json.dump(
+            data,
+            file,
+            ensure_ascii=False,
+            indent=2
+        )
 
     print("Successfully saved both market price lists.")
 
