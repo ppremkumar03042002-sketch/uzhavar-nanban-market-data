@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#155d35">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="உழவர் நண்பன் - விவசாயிகளுக்கான நீர் மேலாண்மை மற்றும் பாசன வழிகாட்டி.">
+
+  <title>நீர் மேலாண்மை | Uzhavar Nanban</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body style="visibility:hidden;">
+
+<header class="site-header">
+  <div class="wrap header-row">
+
+    <a class="brand" href="dashboard.html">
+      🌱 உழவர் நண்பன்
+    </a>
+
+    <div class="header-actions">
+
+      <span id="authStatus" class="small"></span>
+
+      <button class="btn btn-light" id="languageBtn" type="button">
+        English
+      </button>
+
+      <button class="btn btn-outline-light" id="logoutBtn" type="button"
+        data-en="Logout" data-ta="வெளியேறு">
+        வெளியேறு
+      </button>
+
+    </div>
+  </div>
+</header>
+
+<main class="service-page">
+
+  <a class="back-dashboard" href="dashboard.html"
+     data-en="← Back to Dashboard"
+     data-ta="← முகப்புக்குச் செல்ல">
+    ← முகப்புக்குச் செல்ல
+  </a>
+
+  <section class="service-content">
+
+    <p class="eyebrow"
+       data-en="FARMING SUPPORT"
+       data-ta="விவசாய உதவி">
+      விவசாய உதவி
+    </p>
+
+    <h1 data-en="💧 Water Management"
+        data-ta="💧 நீர் மேலாண்மை">
+      💧 நீர் மேலாண்மை
+    </h1>
+
+    <p data-en="Manage irrigation according to crop stage, soil and weather."
+       data-ta="பயிரின் வளர்ச்சி நிலை, மண் மற்றும் வானிலைக்கு ஏற்ப பாசனத்தை நிர்வகிக்கவும்.">
+      பயிரின் வளர்ச்சி நிலை, மண் மற்றும் வானிலைக்கு ஏற்ப பாசனத்தை நிர்வகிக்கவும்.
+    </p>
+
+  </section>
+
+  <section class="service-content">
+
+    <h2 data-en="Water Management Guide"
+        data-ta="நீர் மேலாண்மை வழிகாட்டி">
+      நீர் மேலாண்மை வழிகாட்டி
+    </h2>
+
+    <ul>
+
+      <li data-en="Check soil moisture before irrigation."
+          data-ta="பாசனம் செய்வதற்கு முன் மண்ணின் ஈரப்பதத்தைச் சரிபார்க்கவும்.">
+        பாசனம் செய்வதற்கு முன் மண்ணின் ஈரப்பதத்தைச் சரிபார்க்கவும்.
+      </li>
+
+      <li data-en="Avoid unnecessary water wastage."
+          data-ta="தேவையற்ற நீர் வீணாவதைத் தவிர்க்கவும்.">
+        தேவையற்ற நீர் வீணாவதைத் தவிர்க்கவும்.
+      </li>
+
+      <li data-en="Maintain proper drainage after heavy rain."
+          data-ta="கனமழைக்குப் பிறகு வயலில் சரியான வடிகால் வசதியைப் பராமரிக்கவும்.">
+        கனமழைக்குப் பிறகு வயலில் சரியான வடிகால் வசதியைப் பராமரிக்கவும்.
+      </li>
+
+      <li data-en="Pay attention to water needs during flowering and fruit development."
+          data-ta="பூக்கும் மற்றும் காய்கள் உருவாகும் காலங்களில் நீர் தேவையில் கவனம் செலுத்தவும்.">
+        பூக்கும் மற்றும் காய்கள் உருவாகும் காலங்களில் நீர் தேவையில் கவனம் செலுத்தவும்.
+      </li>
+
+      <li data-en="Use suitable irrigation methods for your crop and field."
+          data-ta="உங்கள் பயிருக்கும் வயலுக்கும் ஏற்ற பாசன முறைகளைப் பயன்படுத்தவும்.">
+        உங்கள் பயிருக்கும் வயலுக்கும் ஏற்ற பாசன முறைகளைப் பயன்படுத்தவும்.
+      </li>
+
+    </ul>
+
+  </section>
+
+  <section class="service-content">
+
+    <h2 data-en="Water Saving Methods"
+        data-ta="நீர் சேமிப்பு முறைகள்">
+      நீர் சேமிப்பு முறைகள்
+    </h2>
+
+    <ul>
+
+      <li data-en="Consider drip irrigation where suitable."
+          data-ta="பொருத்தமான இடங்களில் சொட்டு நீர்ப்பாசன முறையைப் பயன்படுத்தலாம்.">
+        பொருத்தமான இடங்களில் சொட்டு நீர்ப்பாசன முறையைப் பயன்படுத்தலாம்.
+      </li>
+
+      <li data-en="Repair leaking irrigation pipes and channels."
+          data-ta="கசிவு உள்ள பாசனக் குழாய்கள் மற்றும் வாய்க்கால்களைச் சரிசெய்யவும்.">
+        கசிவு உள்ள பாசனக் குழாய்கள் மற்றும் வாய்க்கால்களைச் சரிசெய்யவும்.
+      </li>
+
+      <li data-en="Collect and use rainwater where possible."
+          data-ta="முடிந்தவரை மழைநீரைச் சேகரித்து பயன்படுத்தவும்.">
+        முடிந்தவரை மழைநீரைச் சேகரித்து பயன்படுத்தவும்.
+      </li>
+
+    </ul>
+
+  </section>
+
+  <div class="notice">
+
+    <strong data-en="Important note:"
+            data-ta="முக்கிய குறிப்பு:">
+      முக்கிய குறிப்பு:
+    </strong>
+
+    <span
+      data-en="Irrigation requirements differ by crop, soil and local weather. Follow local agricultural department advice."
+      data-ta="பயிர், மண் மற்றும் உள்ளூர் வானிலைக்கு ஏற்ப நீர் தேவை மாறுபடும். உள்ளூர் வேளாண் துறையின் ஆலோசனையைப் பின்பற்றுங்கள்.">
+      பயிர், மண் மற்றும் உள்ளூர் வானிலைக்கு ஏற்ப நீர் தேவை மாறுபடும். உள்ளூர் வேளாண் துறையின் ஆலோசனையைப் பின்பற்றுங்கள்.
+    </span>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  © <span class="year"></span> Uzhavar Nanban | உழவர் நண்பன்
+</footer>
+
+<script defer src="/pwa.js"></script>
+</body>
+</html>

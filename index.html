@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#155d35">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="உழவர் நண்பன் - பயிர் வழிகாட்டி, நீர் மேலாண்மை, சந்தை விலை மற்றும் விவசாய கணக்கீடுகள்.">
+<meta name="theme-color" content="#123f2b">
+<title>உழவர் நண்பன் | Uzhavar Nanban</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="script.js"></script>
+</head>
+<body class="auth-page home-page">
+
+<header class="home-header">
+  <div class="home-nav wrap">
+    <a class="home-brand" href="index.html">
+      <span class="brand-symbol">🌱</span>
+      <span><strong>Uzhavar Nanban</strong><small>Grow • Learn • Prosper</small></span>
+    </a>
+    <nav class="home-links" aria-label="Main navigation">
+      <a class="selected" href="#home">Home</a>
+      <a href="crop-guide.html">Crop Guide</a>
+      <a href="water.html">Water</a>
+      <a href="market.html">Market</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="#founder">About</a>
+      <button class="language-chip" id="languageBtn" type="button">English</button>
+      <button class="language-chip" id="installAppBtn" type="button" hidden>Install App</button>
+      <a class="nav-login" href="#login">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="new-hero" id="home">
+    <div class="hero-shade"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="hero-kicker">SMART FARMING • STRONGER FUTURE</span>
+        <h1>விவசாயம் வளரட்டும்.<br><em>விவசாயி வாழட்டும்.</em></h1>
+        <h2>Your trusted farming companion</h2>
+        <p>Practical crop guidance, water management, market information and simple tools — all in one place for farmers.</p>
+        <div class="hero-buttons">
+          <a class="button-primary" href="crop-guide.html">Explore Crop Guide <span>→</span></a>
+          <a class="button-glass" href="#services">Explore Services</a>
+        </div>
+        <div class="hero-proof"><span>🌾</span> Tamil + English support <b>•</b> Farmer-first information</div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo-frame"><img src="assets/farmer-hero.jpg" alt="Farmer standing in a green field holding a crop"></div>
+        <div class="floating-note"><span>🌱</span><div><b>Grow with knowledge</b><small>Learn • Plan • Prosper</small></div></div>
+      </div>
+    </div>
+    <div class="hero-bottom-wave"></div>
+  </section>
+
+  <section class="service-overlap wrap" id="services">
+    <a class="feature-tile" href="crop-guide.html"><span class="feature-icon crop">🌿</span><span><b>Crop Guidance</b><small>Learn crop-wise cultivation</small></span><i>↗</i></a>
+    <a class="feature-tile" href="water.html"><span class="feature-icon water">💧</span><span><b>Water Management</b><small>Use every drop wisely</small></span><i>↗</i></a>
+    <a class="feature-tile" href="market.html"><span class="feature-icon market">📈</span><span><b>Market Updates</b><small>Explore market information</small></span><i>↗</i></a>
+    <a class="feature-tile" href="calculator.html"><span class="feature-icon calc">🧮</span><span><b>Farm Calculator</b><small>Plan seed quantity</small></span><i>↗</i></a>
+  </section>
+
+  <section class="home-crops wrap">
+    <div class="section-heading"><span>FIELD TO FUTURE</span><h2>Explore Popular Crops</h2><p>Useful starting points for the crops farmers grow every day.</p></div>
+    <div class="home-crop-grid">
+      <a href="crop-guide.html" class="home-crop-card"><img src="assets/paddy.jpg" alt="Paddy field"><div><b>Paddy</b><small>நெல்</small></div></a>
+      <a href="crop-guide.html" class="home-crop-card"><img src="assets/maize.jpg" alt="Maize crop"><div><b>Maize</b><small>மக்காச்சோளம்</small></div></a>
+      <a href="crop-guide.html" class="home-crop-card"><img src="assets/coconut.jpg" alt="Coconut palms"><div><b>Coconut</b><small>தென்னை</small></div></a>
+      <a href="crop-guide.html" class="home-crop-card"><img src="assets/banana.jpg" alt="Banana crop"><div><b>Banana</b><small>வாழை</small></div></a>
+      <a href="crop-guide.html" class="home-crop-card"><img src="assets/sugarcane.jpg" alt="Sugarcane crop"><div><b>Sugarcane</b><small>கரும்பு</small></div></a>
+      <a href="crop-guide.html" class="home-crop-card"><img src="assets/groundnut.jpg" alt="Groundnuts"><div><b>Groundnut</b><small>நிலக்கடலை</small></div></a>
+    </div>
+    <div class="more-crops"><a href="crop-guide.html">View all crop guides →</a></div>
+  </section>
+
+  <section class="home-values">
+    <div class="wrap values-inner">
+      <div><span>🌱</span><b>Practical Guidance</b><small>Easy-to-understand farming information</small></div>
+      <div><span>💧</span><b>Water Awareness</b><small>Smarter irrigation decisions</small></div>
+      <div><span>📊</span><b>Better Planning</b><small>Helpful tools for farm planning</small></div>
+    </div>
+  </section>
+
+  <section class="founder-section wrap" id="founder">
+    <div class="founder-card">
+      <div class="founder-photo"><img src="prem-profile.jpg" alt="Prem Kumar P, founder of Uzhavar Nanban"></div>
+      <div class="founder-info">
+        <span class="founder-label">THE PERSON BEHIND THE PROJECT</span>
+        <h2>Prem Kumar P</h2>
+        <p class="founder-role">Founder – Uzhavar Nanban</p>
+        <p>Building a simple digital companion to make useful farming information easier to access.</p>
+        <a class="youtube-button" href="https://youtube.com/@naamuzhavan?si=z2-GNFwwWGS7-ucq" target="_blank" rel="noopener noreferrer">▶ Visit my YouTube channel <span>@naamuzhavan</span></a>
+      </div>
+      <div class="founder-quote">“Helping farmers grow better.”<span>🌾</span></div>
+    </div>
+  </section>
+
+  <section class="login-section" id="login">
+    <div class="wrap login-layout">
+      <div class="login-intro">
+        <span class="hero-kicker">YOUR FARMING SPACE</span>
+        <h2>Welcome to<br>Uzhavar Nanban</h2>
+        <p>Sign in to continue to your farmer dashboard, or create an account to get started.</p>
+        <div class="login-benefit"><span>✓</span> Crop guides and farming resources</div>
+        <div class="login-benefit"><span>✓</span> Tamil and English interface</div>
+        <div class="login-benefit"><span>✓</span> Useful tools in one place</div>
+      </div>
+      <section class="panel auth-panel login-card">
+        <div class="tabs">
+          <button class="tab active" id="showLogin" type="button" data-en="Login" data-ta="உள்நுழை">உள்நுழை</button>
+          <button class="tab" id="showSignup" type="button" data-en="Create account" data-ta="புதிய கணக்கு">புதிய கணக்கு</button>
+        </div>
+        <div id="loginBox">
+          <h2 data-en="Welcome back" data-ta="மீண்டும் வரவேற்கிறோம்">மீண்டும் வரவேற்கிறோம்</h2>
+          <label for="loginEmail" data-en="Email address" data-ta="மின்னஞ்சல் முகவரி">மின்னஞ்சல் முகவரி</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <label for="loginPassword" data-en="Password" data-ta="கடவுச்சொல்">கடவுச்சொல்</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+          <button class="btn btn-primary full" id="loginBtn" type="button" data-en="Login" data-ta="உள்நுழை">உள்நுழை</button>
+          <button class="text-btn" id="forgotPasswordBtn" type="button" data-en="Forgot password?" data-ta="கடவுச்சொல் மறந்துவிட்டதா?">கடவுச்சொல் மறந்துவிட்டதா?</button>
+        </div>
+        <div id="signupBox" hidden>
+          <h2 data-en="Create your account" data-ta="உங்கள் கணக்கை உருவாக்குங்கள்">உங்கள் கணக்கை உருவாக்குங்கள்</h2>
+          <label for="signupName" data-en="Your name" data-ta="உங்கள் பெயர்">உங்கள் பெயர்</label>
+          <input id="signupName" type="text" autocomplete="name" required>
+          <label for="signupEmail" data-en="Email address" data-ta="மின்னஞ்சல் முகவரி">மின்னஞ்சல் முகவரி</label>
+          <input id="signupEmail" type="email" autocomplete="email" required>
+          <label for="signupPassword" data-en="Create password (minimum 6 characters)" data-ta="கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)">கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்)</label>
+          <input id="signupPassword" type="password" autocomplete="new-password" minlength="6" required>
+          <button class="btn btn-primary full" id="signUpBtn" type="button" data-en="Create account" data-ta="கணக்கு உருவாக்கு">கணக்கு உருவாக்கு</button>
+        </div>
+        <p id="authMessage" class="message" role="status" aria-live="polite"></p>
+        <p class="small muted" data-en="Account access is handled by Supabase authentication." data-ta="உங்கள் கணக்கு Supabase உள்நுழைவு சேவையால் நிர்வகிக்கப்படுகிறது.">உங்கள் கணக்கு Supabase உள்நுழைவு சேவையால் நிர்வகிக்கப்படுகிறது.</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="home-footer">
+  <div class="wrap footer-inner">
+    <a class="home-brand footer-brand" href="index.html"><span class="brand-symbol">🌱</span><span><strong>Uzhavar Nanban</strong><small>Grow • Learn • Prosper</small></span></a>
+    <p>உழவர் நண்பன் — தகவலறிந்த விவசாயம், வளமான எதிர்காலம்.</p>
+    <a href="https://youtube.com/@naamuzhavan?si=z2-GNFwwWGS7-ucq" target="_blank" rel="noopener noreferrer">▶ YouTube: @naamuzhavan</a>
+    <small>© <span class="year"></span> Uzhavar Nanban. General farming information only.</small>
+  </div>
+</footer>
+<script defer src="/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#155d35">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="உழவர் நண்பன் - ஒட்டன்சத்திரம் மற்றும் திருச்சி காய்கறி சந்தை விலைகள்.">
+<title>Market Prices | Uzhavar Nanban</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f8f1;
+  color: #24412b;
+}
+
+header {
+  background: #176b36;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; }
+
+.topbar {
+  background: white;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 5px #00000012;
+}
+
+button, select {
+  padding: 10px 14px;
+  border: 1px solid #176b36;
+  border-radius: 6px;
+  background: white;
+  color: #176b36;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #176b36;
+  color: white;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.info {
+  background: #e0f2e4;
+  border-left: 5px solid #176b36;
+  padding: 14px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.market-card {
+  background: white;
+  padding: 18px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px #00000010;
+  overflow-x: auto;
+}
+
+.market-card h2 {
+  color: #176b36;
+  margin-top: 0;
+}
+
+.market-meta {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 12px;
+  line-height: 1.8;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background: #176b36;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background: #f5faf5;
+}
+
+.status {
+  padding: 14px;
+  background: #fff4d6;
+  border-radius: 6px;
+  margin: 15px 0;
+  color: #735500;
+  line-height: 1.6;
+}
+
+.error {
+  background: #ffe6e6;
+  color: #a00000;
+}
+
+.empty {
+  padding: 18px;
+  text-align: center;
+  color: #777;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 13px;
+}
+
+a { color: #176b36; }
+
+@media(max-width:600px) {
+  .container { padding: 12px; }
+  .market-card { padding: 12px; }
+  header h1 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 id="siteTitle">உழவர் நண்பன்</h1>
+  <p id="subtitle">தமிழ்நாடு காய்கறி சந்தை விலை தகவல்கள்</p>
+</header>
+
+<div class="topbar">
+  <button onclick="goBack()" id="backButton">← Dashboard</button>
+
+  <div>
+    <select id="languageSelect" onchange="changeLanguage()">
+      <option value="ta">தமிழ்</option>
+      <option value="en">English</option>
+    </select>
+
+    <button onclick="loadPrices()" id="refreshButton">↻ புதுப்பிக்க</button>
+  </div>
+</div>
+
+<main class="container">
+
+  <div class="info">
+    <strong id="infoTitle">சந்தை தகவல்</strong>
+    <p id="infoText">
+      சந்தை விலைகளை விற்பனைக்கு முன் உள்ளூர் சந்தையில் உறுதிப்படுத்தவும்.
+    </p>
+  </div>
+
+  <div id="status" class="status">சந்தை விலைகள் ஏற்றப்படுகின்றன...</div>
+
+  <div id="marketContainer"></div>
+
+</main>
+
+<footer>
+  <p>© Uzhavar Nanban | உழவர் நண்பன்</p>
+  <p id="footerText">விவசாயிகளுக்கான இலவச தகவல் சேவை</p>
+</footer>
+
+<script>
+const DATA_URL =
+"https://raw.githubusercontent.com/ppremkumar03042002-sketch/uzhavar-nanban-market-data/main/market-prices.json";
+
+const translations = {
+  ta: {
+    title: "உழவர் நண்பன்",
+    subtitle: "தமிழ்நாடு காய்கறி சந்தை விலை தகவல்கள்",
+    back: "← Dashboard",
+    refresh: "↻ புதுப்பிக்க",
+    infoTitle: "சந்தை தகவல்",
+    infoText: "சந்தை விலைகளை விற்பனைக்கு முன் உள்ளூர் சந்தையில் உறுதிப்படுத்தவும்.",
+    loading: "சந்தை விலைகள் ஏற்றப்படுகின்றன...",
+    updated: "தரவு கடைசியாக புதுப்பிக்கப்பட்டது",
+    date: "சந்தை தேதி",
+    vegetable: "காய்கறி",
+    marketPrice: "சந்தை விலை",
+    wholesale: "மொத்த விலை",
+    retail: "சில்லறை விலை",
+    noData: "இந்த சந்தைக்கான விலைகள் தற்போது கிடைக்கவில்லை.",
+    emptyStatus: "சந்தை தரவு இன்னும் புதுப்பிக்கப்படவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.",
+    error: "சந்தை தகவல்களை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.",
+    source: "விலை ஆதாரம்",
+    footer: "விவசாயிகளுக்கான இலவச தகவல் சேவை",
+    unknown: "தெரிவிக்கப்படவில்லை"
+  },
+  en: {
+    title: "Uzhavar Nanban",
+    subtitle: "Tamil Nadu Vegetable Market Prices",
+    back: "← Dashboard",
+    refresh: "↻ Refresh",
+    infoTitle: "Market Information",
+    infoText: "Please confirm market prices locally before selling.",
+    loading: "Loading market prices...",
+    updated: "Data last updated",
+    date: "Market date",
+    vegetable: "Vegetable",
+    marketPrice: "Market price",
+    wholesale: "Wholesale price",
+    retail: "Retail price",
+    noData: "Prices are currently unavailable for this market.",
+    emptyStatus: "Market data has not been updated yet. Please try again later.",
+    error: "Unable to load market information. Check your internet connection.",
+    source: "Price source",
+    footer: "Free information service for farmers",
+    unknown: "Not available"
+  }
+};
+
+const vegetableTamil = {
+  "tomato": "தக்காளி",
+  "onion": "வெங்காயம்",
+  "onion big": "பெரிய வெங்காயம்",
+  "onion small": "சின்ன வெங்காயம்",
+  "shallot": "சின்ன வெங்காயம்",
+  "potato": "உருளைக்கிழங்கு",
+  "carrot": "கேரட்",
+  "beans": "பீன்ஸ்",
+  "brinjal": "கத்திரிக்காய்",
+  "eggplant": "கத்திரிக்காய்",
+  "cabbage": "முட்டைக்கோஸ்",
+  "cauliflower": "காலிஃபிளவர்",
+  "drumstick": "முருங்கைக்காய்",
+  "ladies finger": "வெண்டைக்காய்",
+  "okra": "வெண்டைக்காய்",
+  "green chilli": "பச்சை மிளகாய்",
+  "green chili": "பச்சை மிளகாய்",
+  "cucumber": "வெள்ளரிக்காய்",
+  "pumpkin": "பூசணிக்காய்",
+  "bitter gourd": "பாகற்காய்",
+  "bottle gourd": "சுரைக்காய்",
+  "snake gourd": "புடலங்காய்",
+  "ridge gourd": "பீர்க்கங்காய்",
+  "beetroot": "பீட்ரூட்",
+  "radish": "முள்ளங்கி",
+  "coconut": "தேங்காய்",
+  "banana": "வாழைப்பழம்",
+  "garlic": "பூண்டு",
+  "ginger": "இஞ்சி"
+};
+
+let currentLanguage = localStorage.getItem("un-language") || "ta";
+
+if (!translations[currentLanguage]) currentLanguage = "ta";
+
+function text(key) {
+  return translations[currentLanguage][key] || key;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function displayName(name) {
+  if (currentLanguage !== "ta") return name;
+
+  const cleanName = String(name)
+    .split("(")[0]
+    .trim()
+    .toLowerCase();
+
+  return vegetableTamil[cleanName] || name;
+}
+
+function formatRange(min, max, unit) {
+  if (min === null || min === undefined || min === "") return "—";
+
+  const low = Number(min);
+  const high = (max === null || max === undefined || max === "")
+    ? low : Number(max);
+
+  let result = low === high
+    ? "₹" + low.toLocaleString("en-IN")
+    : "₹" + low.toLocaleString("en-IN") +
+      " - ₹" + high.toLocaleString("en-IN");
+
+  if (unit) result += " / " + escapeHTML(unit);
+
+  return result;
+}
+
+function goBack() {
+  window.location.href = "dashboard.html";
+}
+
+function changeLanguage() {
+  currentLanguage = document.getElementById("languageSelect").value;
+  localStorage.setItem("un-language", currentLanguage);
+  applyLanguage();
+  loadPrices();
+}
+
+function applyLanguage() {
+  document.documentElement.lang = currentLanguage;
+  document.getElementById("siteTitle").textContent = text("title");
+  document.getElementById("subtitle").textContent = text("subtitle");
+  document.getElementById("backButton").textContent = text("back");
+  document.getElementById("refreshButton").textContent = text("refresh");
+  document.getElementById("infoTitle").textContent = text("infoTitle");
+  document.getElementById("infoText").textContent = text("infoText");
+  document.getElementById("footerText").textContent = text("footer");
+  document.getElementById("languageSelect").value = currentLanguage;
+}
+
+function showStatus(message, isError = false) {
+  const status = document.getElementById("status");
+  status.textContent = message;
+  status.className = isError ? "status error" : "status";
+  status.style.display = message ? "block" : "none";
+}
+
+function formatDate(value) {
+  if (!value) return text("unknown");
+
+  const date = new Date(value + "T00:00:00");
+  if (isNaN(date.getTime())) return escapeHTML(value);
+
+  return date.toLocaleDateString(
+    currentLanguage === "ta" ? "ta-IN" : "en-IN"
+  );
+}
+
+function formatUpdated(value) {
+  if (!value) return text("unknown");
+
+  const date = new Date(value);
+  if (isNaN(date.getTime())) return escapeHTML(value);
+
+  return date.toLocaleString(
+    currentLanguage === "ta" ? "ta-IN" : "en-IN"
+  );
+}
+
+function renderMarkets(data) {
+  const container = document.getElementById("marketContainer");
+  container.innerHTML = "";
+
+  if (!Array.isArray(data.markets) || data.markets.length === 0) {
+    showStatus(text("emptyStatus"));
+    return;
+  }
+
+  let totalPrices = 0;
+
+  data.markets.forEach(market => {
+    const prices = Array.isArray(market.prices) ? market.prices : [];
+    totalPrices += prices.length;
+
+    const card = document.createElement("section");
+    card.className = "market-card";
+
+    let rows = "";
+
+    prices.forEach(item => {
+      rows += `
+        <tr>
+          <td>${escapeHTML(displayName(item.commodity || "—"))}</td>
+          <td>${formatRange(item.market_price_min, item.market_price_max, item.unit)}</td>
+          <td>${formatRange(item.wholesale_min, item.wholesale_max, item.unit)}</td>
+          <td>${formatRange(item.retail_min, item.retail_max, item.unit)}</td>
+        </tr>`;
+    });
+
+    const source = market.source || "#";
+
+    card.innerHTML = `
+      <h2>${escapeHTML(market.market || "Market")}</h2>
+
+      <div class="market-meta">
+        ${escapeHTML(text("date"))}: ${formatDate(market.market_date)}
+        <br>
+        ${escapeHTML(text("updated"))}: ${formatUpdated(data.last_updated)}
+      </div>
+
+      ${
+        prices.length
+        ? `<table>
+            <thead>
+              <tr>
+                <th>${escapeHTML(text("vegetable"))}</th>
+                <th>${escapeHTML(text("marketPrice"))}</th>
+                <th>${escapeHTML(text("wholesale"))}</th>
+                <th>${escapeHTML(text("retail"))}</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>`
+        : `<div class="empty">${escapeHTML(text("noData"))}</div>`
+      }
+
+      <p class="market-meta">
+        ${escapeHTML(text("source"))}:
+        <a href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">
+          ${escapeHTML(source)}
+        </a>
+      </p>
+    `;
+
+    container.appendChild(card);
+  });
+
+  if (totalPrices === 0) {
+    showStatus(text("emptyStatus"));
+  } else {
+    // Hide the success message after prices load.
+    showStatus("");
+  }
+}
+
+async function loadPrices() {
+  showStatus(text("loading"));
+
+  try {
+    const response = await fetch(
+      DATA_URL + "?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+    renderMarkets(data);
+
+  } catch (error) {
+    console.error("Market data error:", error);
+    document.getElementById("marketContainer").innerHTML = "";
+    showStatus(text("error"), true);
+  }
+}
+
+applyLanguage();
+loadPrices();
+
+setInterval(loadPrices, 15 * 60 * 1000);
+</script>
+
+<script defer src="/pwa.js"></script>
+</body>
+</html>

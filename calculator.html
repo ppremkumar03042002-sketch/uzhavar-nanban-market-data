@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#155d35">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="உழவர் நண்பன் விதை கணக்கீடு - நிலத்தின் அளவு மற்றும் விதை விகிதத்தின் அடிப்படையில் விதை அளவைக் கணக்கிடுங்கள்.">
+
+  <title>விதை கணக்கீடு | Uzhavar Nanban</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body style="visibility:hidden;">
+
+<header class="site-header">
+  <div class="wrap header-row">
+
+    <a class="brand" href="dashboard.html">
+      🌱 உழவர் நண்பன்
+    </a>
+
+    <div class="header-actions">
+
+      <span id="authStatus" class="small"></span>
+
+      <button class="btn btn-light" id="languageBtn" type="button">
+        English
+      </button>
+
+      <button class="btn btn-outline-light" id="logoutBtn" type="button"
+        data-en="Logout" data-ta="வெளியேறு">
+        வெளியேறு
+      </button>
+
+    </div>
+  </div>
+</header>
+
+<main class="service-page">
+
+  <a class="back-dashboard" href="dashboard.html"
+     data-en="← Back to Dashboard"
+     data-ta="← முகப்புக்குச் செல்ல">
+    ← முகப்புக்குச் செல்ல
+  </a>
+
+  <section class="service-content">
+
+    <p class="eyebrow"
+       data-en="FARMING CALCULATION TOOL"
+       data-ta="விவசாய கணக்கீட்டு கருவி">
+      விவசாய கணக்கீட்டு கருவி
+    </p>
+
+    <h1 data-en="🧮 Seed Calculator"
+        data-ta="🧮 விதை கணக்கீடு">
+      🧮 விதை கணக்கீடு
+    </h1>
+
+    <p data-en="Calculate the total seed quantity required for your farmland."
+       data-ta="உங்கள் விவசாய நிலத்திற்கு தேவையான மொத்த விதை அளவைக் கணக்கிடுங்கள்.">
+      உங்கள் விவசாய நிலத்திற்கு தேவையான மொத்த விதை அளவைக் கணக்கிடுங்கள்.
+    </p>
+
+  </section>
+
+  <section class="service-content">
+
+    <h2 data-en="Calculate Seed Quantity"
+        data-ta="விதை அளவைக் கணக்கிடுங்கள்">
+      விதை அளவைக் கணக்கிடுங்கள்
+    </h2>
+
+    <label for="area"
+       data-en="Land area (acres)"
+       data-ta="நிலத்தின் அளவு (ஏக்கர்)">
+      நிலத்தின் அளவு (ஏக்கர்)
+    </label>
+
+    <input
+      type="number"
+      id="area"
+      min="0.01"
+      step="any"
+      placeholder="Example: 2"
+      aria-label="Land area in acres"
+    >
+
+    <label for="rate"
+       data-en="Seed required per acre (kg)"
+       data-ta="ஒரு ஏக்கருக்கு தேவையான விதை (கிலோ)">
+      ஒரு ஏக்கருக்கு தேவையான விதை (கிலோ)
+    </label>
+
+    <input
+      type="number"
+      id="rate"
+      min="0.01"
+      step="any"
+      placeholder="Example: 8"
+      aria-label="Seed rate per acre in kilograms"
+    >
+
+    <button class="btn btn-primary" id="calculateSeedBtn" type="button"
+       data-en="Calculate Seed"
+       data-ta="விதையைக் கணக்கிடு">
+      விதையைக் கணக்கிடு
+    </button>
+
+    <p id="seedResult" aria-live="polite" role="status"
+       data-en="Total seed required: --"
+       data-ta="மொத்த விதை தேவை: --">
+      மொத்த விதை தேவை: --
+    </p>
+
+    <p data-en="Enter the recommended seed rate for your crop and variety."
+       data-ta="உங்கள் பயிர் மற்றும் ரகத்திற்கு பரிந்துரைக்கப்பட்ட விதை அளவை உள்ளிடவும்.">
+      உங்கள் பயிர் மற்றும் ரகத்திற்கு பரிந்துரைக்கப்பட்ட விதை அளவை உள்ளிடவும்.
+    </p>
+
+  </section>
+
+  <div class="notice">
+    <strong data-en="Important:"
+            data-ta="முக்கியம்:">
+      முக்கியம்:
+    </strong>
+
+    <span data-en="Seed requirements vary according to crop, variety, spacing and sowing method. Use the recommended seed rate for your crop."
+          data-ta="பயிர், ரகம், இடைவெளி மற்றும் விதைப்பு முறையைப் பொறுத்து விதை அளவு மாறுபடும். உங்கள் பயிருக்கான பரிந்துரைக்கப்பட்ட விதை அளவைப் பயன்படுத்தவும்.">
+      பயிர், ரகம், இடைவெளி மற்றும் விதைப்பு முறையைப் பொறுத்து விதை அளவு மாறுபடும். உங்கள் பயிருக்கான பரிந்துரைக்கப்பட்ட விதை அளவைப் பயன்படுத்தவும்.
+    </span>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  © <span class="year"></span> Uzhavar Nanban | உழவர் நண்பன்
+</footer>
+
+<script>
+(function () {
+  const areaInput = document.getElementById("area");
+  const rateInput = document.getElementById("rate");
+  const calculateButton = document.getElementById("calculateSeedBtn");
+  const result = document.getElementById("seedResult");
+
+  function calculateSeed() {
+    const area = Number(areaInput.value);
+    const rate = Number(rateInput.value);
+
+    const language = localStorage.getItem("un-language") || "ta";
+
+    if (
+      areaInput.value.trim() === "" ||
+      rateInput.value.trim() === "" ||
+      !Number.isFinite(area) ||
+      !Number.isFinite(rate) ||
+      area <= 0 ||
+      rate <= 0
+    ) {
+      result.textContent = language === "ta"
+        ? "சரியான நில அளவு மற்றும் விதை அளவை உள்ளிடவும்."
+        : "Please enter valid positive numbers.";
+      return;
+    }
+
+    const total = (area * rate).toFixed(2);
+
+    result.textContent = language === "ta"
+      ? "மொத்த விதை தேவை: " + total + " கிலோ"
+      : "Total seed required: " + total + " kg";
+  }
+
+  calculateButton.addEventListener("click", calculateSeed);
+
+  areaInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") calculateSeed();
+  });
+
+  rateInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") calculateSeed();
+  });
+
+  document.querySelector(".year").textContent =
+    new Date().getFullYear();
+})();
+</script>
+
+<script defer src="/pwa.js"></script>
+</body>
+</html>

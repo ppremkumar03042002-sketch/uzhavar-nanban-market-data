@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#155d35">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="உழவர் நண்பன் - விவசாயிகளுக்கான பயிர் வழிகாட்டி, நீர் மேலாண்மை, சந்தை தகவல்கள் மற்றும் விதை கணிப்பான்.">
+
+  <title>Farmer Dashboard | Uzhavar Nanban</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body style="visibility:hidden;">
+
+<header class="site-header">
+  <div class="wrap header-row">
+
+    <a class="brand" href="dashboard.html">
+      🌱 உழவர் நண்பன்
+    </a>
+
+    <div class="header-actions">
+      <button class="btn btn-light" id="languageBtn" type="button">
+        English
+      </button>
+
+      <button class="btn btn-outline-light" id="logoutBtn" type="button"
+        data-en="Logout" data-ta="வெளியேறு">
+        வெளியேறு
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<main class="app-main">
+  <div class="wrap">
+
+    <section class="hero-card">
+      <p class="eyebrow"
+        data-en="WELCOME TO UZHAVAR NANBAN"
+        data-ta="உழவர் நண்பனுக்கு வரவேற்கிறோம்">
+        உழவர் நண்பனுக்கு வரவேற்கிறோம்
+      </p>
+
+      <h1 data-en="Farmer Dashboard"
+          data-ta="விவசாயி முகப்பு">
+        விவசாயி முகப்பு
+      </h1>
+
+      <p data-en="Choose a service to support your farming."
+         data-ta="உங்கள் விவசாயத்திற்கு தேவையான சேவையைத் தேர்வு செய்யுங்கள்.">
+        உங்கள் விவசாயத்திற்கு தேவையான சேவையைத் தேர்வு செய்யுங்கள்.
+      </p>
+    </section>
+
+    <div class="service-grid">
+
+      <!-- CROP GUIDE -->
+      <a class="service-card" href="crop-guide.html">
+        <div class="service-icon">🌾</div>
+
+        <h2 data-en="Crop Guide" data-ta="பயிர் வழிகாட்டி">
+          பயிர் வழிகாட்டி
+        </h2>
+
+        <p data-en="Guidance for nine important crops."
+           data-ta="ஒன்பது முக்கிய பயிர்களுக்கான சாகுபடி வழிகாட்டுதல்.">
+          ஒன்பது முக்கிய பயிர்களுக்கான சாகுபடி வழிகாட்டுதல்.
+        </p>
+
+        <span class="card-link"
+          data-en="Open Guide →"
+          data-ta="வழிகாட்டியைத் திறக்க →">
+          வழிகாட்டியைத் திறக்க →
+        </span>
+      </a>
+
+      <!-- WATER MANAGEMENT -->
+      <a class="service-card" href="water.html">
+        <div class="service-icon">💧</div>
+
+        <h2 data-en="Water Management" data-ta="நீர் மேலாண்மை">
+          நீர் மேலாண்மை
+        </h2>
+
+        <p data-en="Learn about irrigation and water management."
+           data-ta="பாசனம் மற்றும் நீர் மேலாண்மை பற்றிய தகவல்கள்.">
+          பாசனம் மற்றும் நீர் மேலாண்மை பற்றிய தகவல்கள்.
+        </p>
+
+        <span class="card-link"
+          data-en="Open Water Management →"
+          data-ta="நீர் மேலாண்மையைத் திறக்க →">
+          நீர் மேலாண்மையைத் திறக்க →
+        </span>
+      </a>
+
+      <!-- MARKET INFORMATION -->
+      <a class="service-card" href="market.html">
+        <div class="service-icon">📈</div>
+
+        <h2 data-en="Market Information" data-ta="சந்தை தகவல்கள்">
+          சந்தை தகவல்கள்
+        </h2>
+
+        <p data-en="Find agricultural market information."
+           data-ta="விவசாய சந்தை விலை மற்றும் தகவல்களை அறியுங்கள்.">
+          விவசாய சந்தை விலை மற்றும் தகவல்களை அறியுங்கள்.
+        </p>
+
+        <span class="card-link"
+          data-en="Open Market Information →"
+          data-ta="சந்தை தகவல்களைத் திறக்க →">
+          சந்தை தகவல்களைத் திறக்க →
+        </span>
+      </a>
+
+      <!-- SEED CALCULATOR -->
+      <a class="service-card" href="calculator.html">
+        <div class="service-icon">🧮</div>
+
+        <h2 data-en="Seed Calculator" data-ta="விதை கணிப்பான்">
+          விதை கணிப்பான்
+        </h2>
+
+        <p data-en="Estimate seed quantity for your field."
+           data-ta="உங்கள் நிலத்திற்கு தேவையான விதை அளவைக் கணக்கிடுங்கள்.">
+          உங்கள் நிலத்திற்கு தேவையான விதை அளவைக் கணக்கிடுங்கள்.
+        </p>
+
+        <span class="card-link"
+          data-en="Open Seed Calculator →"
+          data-ta="விதை கணிப்பானைத் திறக்க →">
+          விதை கணிப்பானைத் திறக்க →
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  © <span class="year">2026</span> Uzhavar Nanban |
+  உழவர் நண்பன்
+</footer>
+
+<script defer src="/pwa.js"></script>
+</body>
+</html>
