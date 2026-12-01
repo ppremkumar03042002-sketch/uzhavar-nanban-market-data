@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-30T19:17:34.140517+00:00",
+  "last_updated": "2026-12-01T03:36:37.165186+00:00",
   "currency": "INR",
   "markets": [
     {
@@ -364,7 +364,7 @@
     {
       "market": "Tiruchirappalli",
       "district": "Tiruchirappalli",
-      "market_date": "2026-11-30",
+      "market_date": "2026-12-01",
       "source": "https://vegetablemarketprice.com/market/tiruchirappalli/today",
       "price_type": "Published Price and Retail Price",
       "prices": [
