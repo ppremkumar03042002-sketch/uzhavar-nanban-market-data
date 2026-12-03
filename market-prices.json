@@ -1,12 +1,12 @@
 {
-  "last_updated": "2026-12-02T03:51:43.571550+00:00",
+  "last_updated": "2026-12-03T04:07:40.873720+00:00",
   "currency": "INR",
   "markets": [
     {
       "market": "Oddanchatram",
       "district": "Dindigul",
-      "market_date": "2026-12-01",
-      "source": "https://oddanchatram.in/market/oddanchatram-vegetable-market-price-rate-december-1-2026",
+      "market_date": "2026-12-02",
+      "source": "https://oddanchatram.in/market/oddanchatram-vegetable-market-price-rate-december-2-2026",
       "price_type": "Published market rate",
       "prices": [
         {
@@ -364,7 +364,7 @@
     {
       "market": "Tiruchirappalli",
       "district": "Tiruchirappalli",
-      "market_date": "2026-12-02",
+      "market_date": "2026-12-03",
       "source": "https://vegetablemarketprice.com/market/tiruchirappalli/today",
       "price_type": "Published Price and Retail Price",
       "prices": [
