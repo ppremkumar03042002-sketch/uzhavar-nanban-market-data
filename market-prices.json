@@ -1,19 +1,19 @@
 {
-  "last_updated": "2026-12-29T03:25:41.348738+00:00",
+  "last_updated": "2026-12-30T08:27:49.515144+00:00",
   "currency": "INR",
   "markets": [
     {
       "market": "Oddanchatram",
       "district": "Dindigul",
-      "market_date": "2026-12-27",
-      "source": "https://oddanchatram.in/market/oddanchatram-vegetable-market-price-rate-december-27-2026",
+      "market_date": "2026-12-29",
+      "source": "https://oddanchatram.in/market/oddanchatram-vegetable-market-price-rate-december-29-2026",
       "price_type": "Published market rate",
       "prices": [
         {
           "commodity": "Beans (Beans)",
           "unit": "1 Kg",
-          "market_price_min": 71.0,
-          "market_price_max": 91.0,
+          "market_price_min": 72.0,
+          "market_price_max": 92.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -22,8 +22,8 @@
         {
           "commodity": "Beetroot (Beetroot)",
           "unit": "1 Kg",
-          "market_price_min": 36.0,
-          "market_price_max": 56.0,
+          "market_price_min": 37.0,
+          "market_price_max": 57.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -32,8 +32,8 @@
         {
           "commodity": "Bitter Gourd (Pavakkai)",
           "unit": "1 Kg",
-          "market_price_min": 51.0,
-          "market_price_max": 71.0,
+          "market_price_min": 52.0,
+          "market_price_max": 72.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -42,8 +42,8 @@
         {
           "commodity": "Bottle Gourd (Suraikai)",
           "unit": "1 Kg",
-          "market_price_min": 11.0,
-          "market_price_max": 31.0,
+          "market_price_min": 12.0,
+          "market_price_max": 32.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -52,8 +52,8 @@
         {
           "commodity": "Brinjal (Kathirikkai)",
           "unit": "1 Kg",
-          "market_price_min": 31.0,
-          "market_price_max": 51.0,
+          "market_price_min": 32.0,
+          "market_price_max": 52.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -62,8 +62,8 @@
         {
           "commodity": "Broad Beans (Avarakkai)",
           "unit": "1 Kg",
-          "market_price_min": 36.0,
-          "market_price_max": 56.0,
+          "market_price_min": 37.0,
+          "market_price_max": 57.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -72,8 +72,8 @@
         {
           "commodity": "Cabbage (Muttaikose)",
           "unit": "1 Kg",
-          "market_price_min": 16.0,
-          "market_price_max": 36.0,
+          "market_price_min": 17.0,
+          "market_price_max": 37.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -82,8 +82,8 @@
         {
           "commodity": "Capsicum (Kudamilagai)",
           "unit": "1 Kg",
-          "market_price_min": 46.0,
-          "market_price_max": 66.0,
+          "market_price_min": 47.0,
+          "market_price_max": 67.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -92,8 +92,8 @@
         {
           "commodity": "Carrot (Carrot)",
           "unit": "1 Kg",
-          "market_price_min": 41.0,
-          "market_price_max": 61.0,
+          "market_price_min": 42.0,
+          "market_price_max": 62.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -102,8 +102,8 @@
         {
           "commodity": "Cauliflower (Cauliflower)",
           "unit": "1 Piece",
-          "market_price_min": 36.0,
-          "market_price_max": 56.0,
+          "market_price_min": 37.0,
+          "market_price_max": 57.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -112,8 +112,8 @@
         {
           "commodity": "Chayote (Chow Chow)",
           "unit": "1 Kg",
-          "market_price_min": 26.0,
-          "market_price_max": 46.0,
+          "market_price_min": 27.0,
+          "market_price_max": 47.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -122,8 +122,8 @@
         {
           "commodity": "Colocasia (Seppankilangu)",
           "unit": "1 Kg",
-          "market_price_min": 41.0,
-          "market_price_max": 61.0,
+          "market_price_min": 42.0,
+          "market_price_max": 62.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -132,8 +132,8 @@
         {
           "commodity": "Coriander Leaves (Kothamalli)",
           "unit": "1 Bunch",
-          "market_price_min": 11.0,
-          "market_price_max": 31.0,
+          "market_price_min": 12.0,
+          "market_price_max": 32.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -142,8 +142,8 @@
         {
           "commodity": "Cucumber (Vellarikka)",
           "unit": "1 Kg",
-          "market_price_min": 21.0,
-          "market_price_max": 41.0,
+          "market_price_min": 22.0,
+          "market_price_max": 42.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -152,8 +152,8 @@
         {
           "commodity": "Drumstick (Murungakkai)",
           "unit": "1 Kg",
-          "market_price_min": 51.0,
-          "market_price_max": 71.0,
+          "market_price_min": 52.0,
+          "market_price_max": 72.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -162,8 +162,8 @@
         {
           "commodity": "Ginger (Inji)",
           "unit": "1 Kg",
-          "market_price_min": 231.0,
-          "market_price_max": 251.0,
+          "market_price_min": 232.0,
+          "market_price_max": 252.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -172,8 +172,8 @@
         {
           "commodity": "Green Chili (Pachai Milagai)",
           "unit": "1 Kg",
-          "market_price_min": 31.0,
-          "market_price_max": 51.0,
+          "market_price_min": 32.0,
+          "market_price_max": 52.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -182,8 +182,8 @@
         {
           "commodity": "Green Plantain (Valakkai)",
           "unit": "1 Piece",
-          "market_price_min": 1.0,
-          "market_price_max": 21.0,
+          "market_price_min": 2.0,
+          "market_price_max": 22.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -192,8 +192,8 @@
         {
           "commodity": "Kohlrabi (Nookal)",
           "unit": "1 Kg",
-          "market_price_min": 16.0,
-          "market_price_max": 36.0,
+          "market_price_min": 17.0,
+          "market_price_max": 37.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -202,8 +202,8 @@
         {
           "commodity": "Ladies Finger (Vendakkai)",
           "unit": "1 Kg",
-          "market_price_min": 26.0,
-          "market_price_max": 46.0,
+          "market_price_min": 27.0,
+          "market_price_max": 47.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -212,8 +212,8 @@
         {
           "commodity": "Mint (Pudina)",
           "unit": "1 Bunch",
-          "market_price_min": 1.0,
-          "market_price_max": 21.0,
+          "market_price_min": 2.0,
+          "market_price_max": 22.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -222,8 +222,8 @@
         {
           "commodity": "Onion (Vengayam)",
           "unit": "1 Kg",
-          "market_price_min": 16.0,
-          "market_price_max": 36.0,
+          "market_price_min": 17.0,
+          "market_price_max": 37.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -232,8 +232,8 @@
         {
           "commodity": "Onion (Small) (Chinna Vengayam)",
           "unit": "1 Kg",
-          "market_price_min": 61.0,
-          "market_price_max": 81.0,
+          "market_price_min": 62.0,
+          "market_price_max": 82.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -242,8 +242,8 @@
         {
           "commodity": "Plantain Flower (Vazhaipoo)",
           "unit": "1 Kg",
-          "market_price_min": 16.0,
-          "market_price_max": 36.0,
+          "market_price_min": 17.0,
+          "market_price_max": 37.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -252,8 +252,8 @@
         {
           "commodity": "Plantain Stem (Vazhaithandu)",
           "unit": "1 Piece",
-          "market_price_min": 1.0,
-          "market_price_max": 21.0,
+          "market_price_min": 2.0,
+          "market_price_max": 22.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -262,8 +262,8 @@
         {
           "commodity": "Potato (Urulaikilangu)",
           "unit": "1 Kg",
-          "market_price_min": 11.0,
-          "market_price_max": 31.0,
+          "market_price_min": 12.0,
+          "market_price_max": 32.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -272,8 +272,8 @@
         {
           "commodity": "Pumpkin (Poosanikai)",
           "unit": "1 Kg",
-          "market_price_min": 11.0,
-          "market_price_max": 31.0,
+          "market_price_min": 12.0,
+          "market_price_max": 32.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -282,8 +282,8 @@
         {
           "commodity": "Radish (Mullangi)",
           "unit": "1 Kg",
-          "market_price_min": 21.0,
-          "market_price_max": 41.0,
+          "market_price_min": 22.0,
+          "market_price_max": 42.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -292,8 +292,8 @@
         {
           "commodity": "Ridge Gourd (Peerkangai)",
           "unit": "1 Kg",
-          "market_price_min": 11.0,
-          "market_price_max": 31.0,
+          "market_price_min": 12.0,
+          "market_price_max": 32.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -302,8 +302,8 @@
         {
           "commodity": "Scarlet Gourd (Kovakkai)",
           "unit": "1 Kg",
-          "market_price_min": 16.0,
-          "market_price_max": 36.0,
+          "market_price_min": 17.0,
+          "market_price_max": 37.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -312,8 +312,8 @@
         {
           "commodity": "Snake Gourd (Pudalangai)",
           "unit": "1 Kg",
-          "market_price_min": 16.0,
-          "market_price_max": 36.0,
+          "market_price_min": 17.0,
+          "market_price_max": 37.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -322,8 +322,8 @@
         {
           "commodity": "Sweet Potato (Sakkaravalli Kizhangu)",
           "unit": "1 Kg",
-          "market_price_min": 16.0,
-          "market_price_max": 36.0,
+          "market_price_min": 17.0,
+          "market_price_max": 37.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -332,8 +332,8 @@
         {
           "commodity": "Tapioca (Maravalli Kizhangu)",
           "unit": "1 Kg",
-          "market_price_min": 21.0,
-          "market_price_max": 41.0,
+          "market_price_min": 22.0,
+          "market_price_max": 42.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -342,8 +342,8 @@
         {
           "commodity": "Tomato (Thakkali)",
           "unit": "1 Kg",
-          "market_price_min": 31.0,
-          "market_price_max": 51.0,
+          "market_price_min": 32.0,
+          "market_price_max": 52.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -352,8 +352,8 @@
         {
           "commodity": "Yam (Karunai Kilangu)",
           "unit": "1 Kg",
-          "market_price_min": 66.0,
-          "market_price_max": 86.0,
+          "market_price_min": 67.0,
+          "market_price_max": 87.0,
           "wholesale_min": null,
           "wholesale_max": null,
           "retail_min": null,
@@ -364,49 +364,49 @@
     {
       "market": "Tiruchirappalli",
       "district": "Tiruchirappalli",
-      "market_date": "2026-12-29",
+      "market_date": "2026-12-30",
       "source": "https://vegetablemarketprice.com/market/tiruchirappalli/today",
       "price_type": "Published Price and Retail Price",
       "prices": [
         {
           "commodity": "Onion Big (பெரிய வெங்காயம்)",
           "unit": "1kg",
-          "market_price_min": 36.0,
-          "market_price_max": 36.0,
+          "market_price_min": 35.0,
+          "market_price_max": 35.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 40.0,
-          "retail_max": 47.0
+          "retail_min": 39.0,
+          "retail_max": 46.0
         },
         {
           "commodity": "Onion Small (சின்ன வெங்காயம்)",
           "unit": "1kg",
-          "market_price_min": 67.0,
-          "market_price_max": 67.0,
+          "market_price_min": 70.0,
+          "market_price_max": 70.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 74.0,
-          "retail_max": 87.0
+          "retail_min": 77.0,
+          "retail_max": 91.0
         },
         {
           "commodity": "Tomato (தக்காளி)",
           "unit": "1kg",
-          "market_price_min": 25.0,
-          "market_price_max": 25.0,
+          "market_price_min": 26.0,
+          "market_price_max": 26.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 28.0,
-          "retail_max": 33.0
+          "retail_min": 29.0,
+          "retail_max": 34.0
         },
         {
           "commodity": "Green Chilli (பச்சை மிளகாய்)",
           "unit": "1kg",
-          "market_price_min": 64.0,
-          "market_price_max": 64.0,
+          "market_price_min": 58.0,
+          "market_price_max": 58.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 70.0,
-          "retail_max": 83.0
+          "retail_min": 64.0,
+          "retail_max": 75.0
         },
         {
           "commodity": "Beetroot (பீட்ரூட்)",
@@ -421,45 +421,65 @@
         {
           "commodity": "Potato (உருளைக்கிழங்கு)",
           "unit": "1kg",
-          "market_price_min": 30.0,
-          "market_price_max": 30.0,
+          "market_price_min": 28.0,
+          "market_price_max": 28.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 33.0,
-          "retail_max": 39.0
+          "retail_min": 31.0,
+          "retail_max": 36.0
         },
         {
           "commodity": "Raw Banana (Plantain) (வாழைக்காய்)",
           "unit": "1kg",
-          "market_price_min": 12.0,
-          "market_price_max": 12.0,
+          "market_price_min": 11.0,
+          "market_price_max": 11.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 13.0,
-          "retail_max": 16.0
+          "retail_min": 12.0,
+          "retail_max": 14.0
         },
         {
           "commodity": "Amaranth Leaves (சிறு கீரை)",
           "unit": "1kg",
-          "market_price_min": 8.0,
-          "market_price_max": 8.0,
+          "market_price_min": 10.0,
+          "market_price_max": 10.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 9.0,
-          "retail_max": 10.0
+          "retail_min": 11.0,
+          "retail_max": 13.0
         },
         {
           "commodity": "Amla (நெல்லிக்காய்)",
           "unit": "1kg",
-          "market_price_min": 90.0,
-          "market_price_max": 90.0,
+          "market_price_min": 70.0,
+          "market_price_max": 70.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 99.0,
-          "retail_max": 117.0
+          "retail_min": 77.0,
+          "retail_max": 91.0
         },
         {
           "commodity": "Ash gourd (சாம்பல் பூசணிக்காய்)",
+          "unit": "1kg",
+          "market_price_min": 19.0,
+          "market_price_max": 19.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 21.0,
+          "retail_max": 25.0
+        },
+        {
+          "commodity": "Baby Corn (சிறிய மக்காச்சோளம்)",
+          "unit": "1kg",
+          "market_price_min": 42.0,
+          "market_price_max": 42.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 46.0,
+          "retail_max": 55.0
+        },
+        {
+          "commodity": "Banana Flower (வாழைப்பூ)",
           "unit": "1kg",
           "market_price_min": 17.0,
           "market_price_max": 17.0,
@@ -469,44 +489,24 @@
           "retail_max": 22.0
         },
         {
-          "commodity": "Baby Corn (சிறிய மக்காச்சோளம்)",
-          "unit": "1kg",
-          "market_price_min": 44.0,
-          "market_price_max": 44.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 48.0,
-          "retail_max": 57.0
-        },
-        {
-          "commodity": "Banana Flower (வாழைப்பூ)",
-          "unit": "1kg",
-          "market_price_min": 15.0,
-          "market_price_max": 15.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 17.0,
-          "retail_max": 20.0
-        },
-        {
           "commodity": "Capsicum (குடைமிளகாய்)",
           "unit": "1kg",
-          "market_price_min": 47.0,
-          "market_price_max": 47.0,
+          "market_price_min": 48.0,
+          "market_price_max": 48.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 52.0,
-          "retail_max": 61.0
+          "retail_min": 53.0,
+          "retail_max": 62.0
         },
         {
           "commodity": "Bitter Gourd (பாகற்காய்)",
           "unit": "1kg",
-          "market_price_min": 39.0,
-          "market_price_max": 39.0,
+          "market_price_min": 40.0,
+          "market_price_max": 40.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 43.0,
-          "retail_max": 51.0
+          "retail_min": 44.0,
+          "retail_max": 52.0
         },
         {
           "commodity": "Bottle Gourd (சுரைக்காய்)",
@@ -521,32 +521,32 @@
         {
           "commodity": "Butter Beans (பட்டர் பீன்ஸ்)",
           "unit": "1kg",
-          "market_price_min": 47.0,
-          "market_price_max": 47.0,
+          "market_price_min": 46.0,
+          "market_price_max": 46.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 52.0,
-          "retail_max": 61.0
+          "retail_min": 51.0,
+          "retail_max": 60.0
         },
         {
           "commodity": "Broad Beans (அவரைக்காய்)",
           "unit": "1kg",
-          "market_price_min": 42.0,
-          "market_price_max": 42.0,
+          "market_price_min": 43.0,
+          "market_price_max": 43.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 46.0,
-          "retail_max": 55.0
+          "retail_min": 47.0,
+          "retail_max": 56.0
         },
         {
           "commodity": "Cabbage (முட்டைக்கோஸ்)",
           "unit": "1kg",
-          "market_price_min": 32.0,
-          "market_price_max": 32.0,
+          "market_price_min": 28.0,
+          "market_price_max": 28.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 35.0,
-          "retail_max": 42.0
+          "retail_min": 31.0,
+          "retail_max": 36.0
         },
         {
           "commodity": "Carrot (கேரட்)",
@@ -561,45 +561,75 @@
         {
           "commodity": "Cauliflower (காலிஃபிளவர்)",
           "unit": "1kg",
-          "market_price_min": 35.0,
-          "market_price_max": 35.0,
+          "market_price_min": 36.0,
+          "market_price_max": 36.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 39.0,
-          "retail_max": 46.0
+          "retail_min": 40.0,
+          "retail_max": 47.0
         },
         {
           "commodity": "Cluster beans (கொத்தவரை)",
           "unit": "1kg",
-          "market_price_min": 40.0,
-          "market_price_max": 40.0,
+          "market_price_min": 41.0,
+          "market_price_max": 41.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 44.0,
-          "retail_max": 52.0
+          "retail_min": 45.0,
+          "retail_max": 53.0
         },
         {
           "commodity": "Coconut (தேங்காய்)",
           "unit": "1kg",
-          "market_price_min": 64.0,
-          "market_price_max": 64.0,
+          "market_price_min": 65.0,
+          "market_price_max": 65.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 70.0,
-          "retail_max": 83.0
+          "retail_min": 72.0,
+          "retail_max": 85.0
         },
         {
           "commodity": "Colocasia Leaves (சேப்பங்கிழங்கு கீரை)",
           "unit": "1kg",
-          "market_price_min": 18.0,
-          "market_price_max": 18.0,
+          "market_price_min": 12.0,
+          "market_price_max": 12.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 20.0,
-          "retail_max": 23.0
+          "retail_min": 13.0,
+          "retail_max": 16.0
         },
         {
           "commodity": "Colocasia (சேப்பங்கிழங்கு)",
+          "unit": "1kg",
+          "market_price_min": 25.0,
+          "market_price_max": 25.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 28.0,
+          "retail_max": 33.0
+        },
+        {
+          "commodity": "Coriander Leaves (கொத்துமல்லி)",
+          "unit": "1kg",
+          "market_price_min": 10.0,
+          "market_price_max": 10.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 11.0,
+          "retail_max": 13.0
+        },
+        {
+          "commodity": "Corn (மக்காச்சோளம்)",
+          "unit": "1kg",
+          "market_price_min": 28.0,
+          "market_price_max": 28.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 31.0,
+          "retail_max": 36.0
+        },
+        {
+          "commodity": "Cucumber (வெள்ளரிக்காய்)",
           "unit": "1kg",
           "market_price_min": 29.0,
           "market_price_max": 29.0,
@@ -609,54 +639,24 @@
           "retail_max": 38.0
         },
         {
-          "commodity": "Coriander Leaves (கொத்துமல்லி)",
-          "unit": "1kg",
-          "market_price_min": 13.0,
-          "market_price_max": 13.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 14.0,
-          "retail_max": 17.0
-        },
-        {
-          "commodity": "Corn (மக்காச்சோளம்)",
-          "unit": "1kg",
-          "market_price_min": 31.0,
-          "market_price_max": 31.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 34.0,
-          "retail_max": 40.0
-        },
-        {
-          "commodity": "Cucumber (வெள்ளரிக்காய்)",
-          "unit": "1kg",
-          "market_price_min": 26.0,
-          "market_price_max": 26.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 29.0,
-          "retail_max": 34.0
-        },
-        {
           "commodity": "Curry Leaves (கறிவேப்பிலை)",
           "unit": "1kg",
-          "market_price_min": 33.0,
-          "market_price_max": 33.0,
+          "market_price_min": 36.0,
+          "market_price_max": 36.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 36.0,
-          "retail_max": 43.0
+          "retail_min": 40.0,
+          "retail_max": 47.0
         },
         {
           "commodity": "Dill Leaves (வெந்தயம் இலைகள்)",
           "unit": "1kg",
-          "market_price_min": 13.0,
-          "market_price_max": 13.0,
+          "market_price_min": 11.0,
+          "market_price_max": 11.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 14.0,
-          "retail_max": 17.0
+          "retail_min": 12.0,
+          "retail_max": 14.0
         },
         {
           "commodity": "Drumsticks (முருங்கைக்காய்)",
@@ -671,6 +671,96 @@
         {
           "commodity": "Brinjal (கத்திரிக்காய்)",
           "unit": "1kg",
+          "market_price_min": 38.0,
+          "market_price_max": 38.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 42.0,
+          "retail_max": 49.0
+        },
+        {
+          "commodity": "Brinjal (Big) (கத்திரிக்காய்)",
+          "unit": "1kg",
+          "market_price_min": 77.0,
+          "market_price_max": 77.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 85.0,
+          "retail_max": 100.0
+        },
+        {
+          "commodity": "Elephant Yam (சேனைக்கிழங்கு)",
+          "unit": "1kg",
+          "market_price_min": 38.0,
+          "market_price_max": 38.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 42.0,
+          "retail_max": 49.0
+        },
+        {
+          "commodity": "Fenugreek Leaves (வெந்தயக்கீரை)",
+          "unit": "1kg",
+          "market_price_min": 13.0,
+          "market_price_max": 13.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 14.0,
+          "retail_max": 17.0
+        },
+        {
+          "commodity": "French Beans (பீன்ஸ்)",
+          "unit": "1kg",
+          "market_price_min": 62.0,
+          "market_price_max": 62.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 68.0,
+          "retail_max": 81.0
+        },
+        {
+          "commodity": "Garlic (பூண்டு)",
+          "unit": "1kg",
+          "market_price_min": 146.0,
+          "market_price_max": 146.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 161.0,
+          "retail_max": 190.0
+        },
+        {
+          "commodity": "Ginger (இஞ்சி)",
+          "unit": "1kg",
+          "market_price_min": 143.0,
+          "market_price_max": 143.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 157.0,
+          "retail_max": 186.0
+        },
+        {
+          "commodity": "Onion Green (பச்சை வெங்காயம்)",
+          "unit": "1kg",
+          "market_price_min": 33.0,
+          "market_price_max": 33.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 36.0,
+          "retail_max": 43.0
+        },
+        {
+          "commodity": "Green Peas (பச்சை பட்டாணி)",
+          "unit": "1kg",
+          "market_price_min": 53.0,
+          "market_price_max": 53.0,
+          "wholesale_min": null,
+          "wholesale_max": null,
+          "retail_min": 58.0,
+          "retail_max": 69.0
+        },
+        {
+          "commodity": "Ivy Gourd (கோவைக்காய்)",
+          "unit": "1kg",
           "market_price_min": 36.0,
           "market_price_max": 36.0,
           "wholesale_min": null,
@@ -679,114 +769,24 @@
           "retail_max": 47.0
         },
         {
-          "commodity": "Brinjal (Big) (கத்திரிக்காய்)",
-          "unit": "1kg",
-          "market_price_min": 75.0,
-          "market_price_max": 75.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 83.0,
-          "retail_max": 98.0
-        },
-        {
-          "commodity": "Elephant Yam (சேனைக்கிழங்கு)",
-          "unit": "1kg",
-          "market_price_min": 39.0,
-          "market_price_max": 39.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 43.0,
-          "retail_max": 51.0
-        },
-        {
-          "commodity": "Fenugreek Leaves (வெந்தயக்கீரை)",
-          "unit": "1kg",
-          "market_price_min": 12.0,
-          "market_price_max": 12.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 13.0,
-          "retail_max": 16.0
-        },
-        {
-          "commodity": "French Beans (பீன்ஸ்)",
-          "unit": "1kg",
-          "market_price_min": 61.0,
-          "market_price_max": 61.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 67.0,
-          "retail_max": 79.0
-        },
-        {
-          "commodity": "Garlic (பூண்டு)",
-          "unit": "1kg",
-          "market_price_min": 158.0,
-          "market_price_max": 158.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 174.0,
-          "retail_max": 205.0
-        },
-        {
-          "commodity": "Ginger (இஞ்சி)",
-          "unit": "1kg",
-          "market_price_min": 139.0,
-          "market_price_max": 139.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 153.0,
-          "retail_max": 181.0
-        },
-        {
-          "commodity": "Onion Green (பச்சை வெங்காயம்)",
-          "unit": "1kg",
-          "market_price_min": 35.0,
-          "market_price_max": 35.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 39.0,
-          "retail_max": 46.0
-        },
-        {
-          "commodity": "Green Peas (பச்சை பட்டாணி)",
-          "unit": "1kg",
-          "market_price_min": 51.0,
-          "market_price_max": 51.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 56.0,
-          "retail_max": 66.0
-        },
-        {
-          "commodity": "Ivy Gourd (கோவைக்காய்)",
-          "unit": "1kg",
-          "market_price_min": 37.0,
-          "market_price_max": 37.0,
-          "wholesale_min": null,
-          "wholesale_max": null,
-          "retail_min": 41.0,
-          "retail_max": 48.0
-        },
-        {
           "commodity": "Lemon (Lime) (எலுமிச்சை)",
           "unit": "1kg",
-          "market_price_min": 110.0,
-          "market_price_max": 110.0,
+          "market_price_min": 100.0,
+          "market_price_max": 100.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 121.0,
-          "retail_max": 143.0
+          "retail_min": 110.0,
+          "retail_max": 130.0
         },
         {
           "commodity": "Mango Raw (மாங்காய்)",
           "unit": "1kg",
-          "market_price_min": 96.0,
-          "market_price_max": 96.0,
+          "market_price_min": 87.0,
+          "market_price_max": 87.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 106.0,
-          "retail_max": 125.0
+          "retail_min": 96.0,
+          "retail_max": 113.0
         },
         {
           "commodity": "Mint Leaves (புதினா)",
@@ -801,12 +801,12 @@
         {
           "commodity": "Mushroom (காளான்)",
           "unit": "1kg",
-          "market_price_min": 76.0,
-          "market_price_max": 76.0,
+          "market_price_min": 75.0,
+          "market_price_max": 75.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 84.0,
-          "retail_max": 99.0
+          "retail_min": 83.0,
+          "retail_max": 98.0
         },
         {
           "commodity": "Mustard Leaves (கடுகு இலைகள்)",
@@ -861,52 +861,52 @@
         {
           "commodity": "Shallot (Pearl Onion) (சிறிய வெங்காயம்)",
           "unit": "1kg",
-          "market_price_min": 38.0,
-          "market_price_max": 38.0,
+          "market_price_min": 42.0,
+          "market_price_max": 42.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 42.0,
-          "retail_max": 49.0
+          "retail_min": 46.0,
+          "retail_max": 55.0
         },
         {
           "commodity": "Snake Gourd (புடலங்காய்)",
           "unit": "1kg",
-          "market_price_min": 35.0,
-          "market_price_max": 35.0,
+          "market_price_min": 33.0,
+          "market_price_max": 33.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 39.0,
-          "retail_max": 46.0
+          "retail_min": 36.0,
+          "retail_max": 43.0
         },
         {
           "commodity": "Sorrel Leaves (புளிச்ச கீரை)",
           "unit": "1kg",
-          "market_price_min": 14.0,
-          "market_price_max": 14.0,
+          "market_price_min": 10.0,
+          "market_price_max": 10.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 15.0,
-          "retail_max": 18.0
+          "retail_min": 11.0,
+          "retail_max": 13.0
         },
         {
           "commodity": "Spinach (கீரை)",
           "unit": "1kg",
-          "market_price_min": 12.0,
-          "market_price_max": 12.0,
+          "market_price_min": 13.0,
+          "market_price_max": 13.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 13.0,
-          "retail_max": 16.0
+          "retail_min": 14.0,
+          "retail_max": 17.0
         },
         {
           "commodity": "Sweet Potato (இனிப்பு உருளைக்கிழங்கு)",
           "unit": "1kg",
-          "market_price_min": 38.0,
-          "market_price_max": 38.0,
+          "market_price_min": 34.0,
+          "market_price_max": 34.0,
           "wholesale_min": null,
           "wholesale_max": null,
-          "retail_min": 42.0,
-          "retail_max": 49.0
+          "retail_min": 37.0,
+          "retail_max": 44.0
         }
       ]
     }
